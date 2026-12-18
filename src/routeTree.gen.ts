@@ -59,6 +59,7 @@ import { Route as AuthenticatedReportsRouteImport } from './routes/_authenticate
 import { Route as AuthenticatedRepositoryRouteImport } from './routes/_authenticated/repository'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as CaseStudySlugRouteImport } from './routes/case-study.$slug'
+import { Route as EmailConfirmRouteImport } from './routes/email/confirm'
 import { Route as EmailUnsubscribeRouteImport } from './routes/email/unsubscribe'
 import { Route as JobsIndexRouteImport } from './routes/jobs.index'
 import { Route as JobsSlugRouteImport } from './routes/jobs.$slug'
@@ -355,6 +356,11 @@ const CaseStudySlugRoute = CaseStudySlugRouteImport.update({
   path: '/case-study/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EmailConfirmRoute = EmailConfirmRouteImport.update({
+  id: '/email/confirm',
+  path: '/email/confirm',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EmailUnsubscribeRoute = EmailUnsubscribeRouteImport.update({
   id: '/email/unsubscribe',
   path: '/email/unsubscribe',
@@ -636,6 +642,7 @@ export interface FileRoutesByFullPath {
   '/repository': typeof AuthenticatedRepositoryRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/case-study/$slug': typeof CaseStudySlugRoute
+  '/email/confirm': typeof EmailConfirmRoute
   '/email/unsubscribe': typeof EmailUnsubscribeRoute
   '/jobs/$slug': typeof JobsSlugRoute
   '/jobs/about-verification': typeof JobsAboutVerificationRoute
@@ -730,6 +737,7 @@ export interface FileRoutesByTo {
   '/repository': typeof AuthenticatedRepositoryRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/case-study/$slug': typeof CaseStudySlugRoute
+  '/email/confirm': typeof EmailConfirmRoute
   '/email/unsubscribe': typeof EmailUnsubscribeRoute
   '/jobs/$slug': typeof JobsSlugRoute
   '/jobs/about-verification': typeof JobsAboutVerificationRoute
@@ -826,6 +834,7 @@ export interface FileRoutesById {
   '/_authenticated/repository': typeof AuthenticatedRepositoryRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/case-study/$slug': typeof CaseStudySlugRoute
+  '/email/confirm': typeof EmailConfirmRoute
   '/email/unsubscribe': typeof EmailUnsubscribeRoute
   '/jobs/$slug': typeof JobsSlugRoute
   '/jobs/about-verification': typeof JobsAboutVerificationRoute
@@ -922,6 +931,7 @@ export interface FileRouteTypes {
     | '/repository'
     | '/blog/$slug'
     | '/case-study/$slug'
+    | '/email/confirm'
     | '/email/unsubscribe'
     | '/jobs/$slug'
     | '/jobs/about-verification'
@@ -1016,6 +1026,7 @@ export interface FileRouteTypes {
     | '/repository'
     | '/blog/$slug'
     | '/case-study/$slug'
+    | '/email/confirm'
     | '/email/unsubscribe'
     | '/jobs/$slug'
     | '/jobs/about-verification'
@@ -1111,6 +1122,7 @@ export interface FileRouteTypes {
     | '/_authenticated/repository'
     | '/blog/$slug'
     | '/case-study/$slug'
+    | '/email/confirm'
     | '/email/unsubscribe'
     | '/jobs/$slug'
     | '/jobs/about-verification'
@@ -1202,6 +1214,7 @@ export interface RootRouteChildren {
   Char91DotmcpChar93ListToolsRoute: typeof Char91DotmcpChar93ListToolsRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   CaseStudySlugRoute: typeof CaseStudySlugRoute
+  EmailConfirmRoute: typeof EmailConfirmRoute
   EmailUnsubscribeRoute: typeof EmailUnsubscribeRoute
   JobsSlugRoute: typeof JobsSlugRoute
   JobsAboutVerificationRoute: typeof JobsAboutVerificationRoute
@@ -1588,6 +1601,13 @@ declare module '@tanstack/react-router' {
       path: '/case-study/$slug'
       fullPath: '/case-study/$slug'
       preLoaderRoute: typeof CaseStudySlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/email/confirm': {
+      id: '/email/confirm'
+      path: '/email/confirm'
+      fullPath: '/email/confirm'
+      preLoaderRoute: typeof EmailConfirmRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/email/unsubscribe': {
@@ -2003,6 +2023,7 @@ const rootRouteChildren: RootRouteChildren = {
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
   CaseStudySlugRoute: CaseStudySlugRoute,
+  EmailConfirmRoute: EmailConfirmRoute,
   EmailUnsubscribeRoute: EmailUnsubscribeRoute,
   JobsSlugRoute: JobsSlugRoute,
   JobsAboutVerificationRoute: JobsAboutVerificationRoute,

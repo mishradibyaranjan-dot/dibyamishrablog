@@ -1541,6 +1541,9 @@ export type Database = {
       }
       newsletter_subscribers: {
         Row: {
+          confirm_sent_at: string | null
+          confirm_token_hash: string | null
+          confirmed_at: string | null
           email: string
           id: string
           source: string | null
@@ -1550,6 +1553,9 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          confirm_sent_at?: string | null
+          confirm_token_hash?: string | null
+          confirmed_at?: string | null
           email: string
           id?: string
           source?: string | null
@@ -1558,6 +1564,9 @@ export type Database = {
           unsubscribed_at?: string | null
         }
         Update: {
+          confirm_sent_at?: string | null
+          confirm_token_hash?: string | null
+          confirmed_at?: string | null
           email?: string
           id?: string
           source?: string | null

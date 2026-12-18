@@ -181,7 +181,16 @@ export const retryFailedRunRecipients = createServerFn({ method: "POST" })
       .eq("run_id", data.runId)
       .eq("status", "failed");
     if (failErr) throw new Error(failErr.message);
-    const list = failed ?? [];
+    // Resend only to people who are still confirmed subscribers or registered
+    // members; saved addresses that never confirmed or have left are skipped.
+    const [{ data: subs }, { data: profs }] = await Promise.all([
+      supabaseAdmin.from("newsletter_subscribers").select("email").eq("status", "active"),
+      supabaseAdmin.from("profiles").select("email"),
+    ]);
+    const eligible = new Set<string>();
+    for (const r of subs ?? []) if (r?.email) eligible.add(String(r.email).toLowerCase());
+    for (const r of profs ?? []) if (r?.email) eligible.add(String(r.email).toLowerCase());
+    const list = (failed ?? []).filter((rec) => eligible.has(rec.email.toLowerCase()));
     if (list.length === 0) return { retried: 0, queued: 0, errors: 0 };
 
     const { enqueueRenderedTemplate } = await import("./newsletter-core.server");

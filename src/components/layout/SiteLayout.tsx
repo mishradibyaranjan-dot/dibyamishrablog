@@ -106,7 +106,7 @@ function NewsletterForm() {
           <MathCaptcha verified={captcha.verified} onSolved={captcha.markVerified} />
         )}
         {status === "ok" && (
-          <p className="text-xs text-success">Thanks — you're subscribed!</p>
+          <p className="text-xs text-success">Almost done — check your inbox to confirm.</p>
         )}
         {status === "error" && (
           <p className="text-xs text-danger">{error ?? "Something went wrong."}</p>

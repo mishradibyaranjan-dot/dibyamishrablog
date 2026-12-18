@@ -2,8 +2,9 @@ import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
 // Records that a signed-in account on a blocked domain was signed out.
-// Only the caller's own verified address is checked, so nobody can write
-// entries for addresses they do not hold or probe the admin-only blocklist.
+// Only the domain of the caller's own session is checked and recorded, never
+// an address, so nobody can write entries naming someone else or probe the
+// admin-only blocklist.
 export const logBlockedLoginAttempt = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
@@ -26,7 +27,9 @@ export const logBlockedLoginAttempt = createServerFn({ method: "POST" })
       if ((count ?? 0) >= 5) return { ok: true };
       await supabaseAdmin.from("spam_audit_log").insert({
         action_type: "blocked_login_attempt",
-        email,
+        // The address on a session is not proven to belong to the caller, so
+        // only the blocked domain is recorded.
+        email: null,
         domain,
         reason: "session blocked: domain on blocklist",
       });

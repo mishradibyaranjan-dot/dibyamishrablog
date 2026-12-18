@@ -22,6 +22,7 @@ import { template as contactConfirmationTemplate } from './contact-confirmation'
 import { template as contactReplyTemplate } from './contact-reply'
 import { template as newsletterIssueTemplate } from './newsletter-issue'
 import { template as newsletterWelcomeTemplate } from './newsletter-welcome'
+import { template as newsletterConfirmTemplate } from './newsletter-confirm'
 import { template as securityAlertTemplate } from './security-alert'
 
 export const TEMPLATES: Record<string, TemplateEntry> = {
@@ -30,6 +31,7 @@ export const TEMPLATES: Record<string, TemplateEntry> = {
   'contact-reply': contactReplyTemplate,
   'newsletter-issue': newsletterIssueTemplate,
   'newsletter-welcome': newsletterWelcomeTemplate,
+  'newsletter-confirm': newsletterConfirmTemplate,
   'security-alert': securityAlertTemplate,
 }
 

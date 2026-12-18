@@ -31,3 +31,4 @@
 - /sitemap.xml is an index of four section sitemaps (profile, projects, insights, jobs) built by `src/lib/sitemap.ts`; job entries use the employer posting date as lastmod because row update times change on every refresh.
 - Structured data names Dibya through the single Person identity in `src/lib/person-schema.ts`; pages reference its ID instead of repeating profile facts, so records cannot drift.
 - Documents behind `/api/download/pdf` are fetched through `src/lib/protected-download.ts` (session bearer) because plain links cannot carry sign-in.
+- Public newsletter sign-up only ever creates pending rows with a hashed confirmation token (`src/lib/newsletter-confirm.ts`, `/email/confirm`); senders read active rows only, so unconfirmed addresses never receive issues.

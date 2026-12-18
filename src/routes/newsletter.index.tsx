@@ -199,7 +199,7 @@ function SubscribeCard() {
         </Button>
       </form>
       {status === "ok" && (
-        <p className="mt-3 text-sm text-emerald-400">You're in — see you on the 1st.</p>
+        <p className="mt-3 text-sm text-emerald-400">Almost done — check your inbox to confirm.</p>
       )}
       {status === "error" && (
         <p className="mt-3 text-sm text-red-400">{msg ?? "Something went wrong."}</p>

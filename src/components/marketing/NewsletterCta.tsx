@@ -82,7 +82,7 @@ export function NewsletterCta() {
             )}
           </button>
           {status === "ok" && (
-            <p className="text-xs text-muted-foreground">Thanks — you&apos;re subscribed.</p>
+            <p className="text-xs text-muted-foreground">Almost done — check your inbox to confirm.</p>
           )}
           {status === "error" && (
             <p className="text-xs text-destructive" role="alert">

@@ -2,6 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
 import { corsHeadersFor, isAllowedOrigin } from "@/lib/origin.server";
 import { isBlockedEmail } from "@/lib/blocked-domains";
+import { canResendConfirmation, hashConfirmToken, newConfirmToken } from "@/lib/newsletter-confirm";
+
+const SITE_URL = "https://www.dibyamishra.co.in";
 
 const NewsletterSchema = z.object({
   email: z.string().trim().email().max(255).regex(/^[^\r\n]*$/),
@@ -42,31 +45,64 @@ export const Route = createFileRoute("/api/public/newsletter")({
               { status: 400, headers: cors },
             );
           }
-          // An unauthenticated request may only add a new address. Existing rows
-          // (active or unsubscribed) are never changed here, so nobody can alter
-          // another person's subscription; the response is the same either way.
+          // An unauthenticated request never creates an active subscriber. A new
+          // address is stored as pending and receives one confirmation link; only
+          // its owner can make it active. Confirmed and unsubscribed rows are
+          // never changed here, and the response is the same in every case.
           const { data: existing } = await supabaseAdmin
             .from("newsletter_subscribers")
-            .select("id")
+            .select("id, status, confirm_sent_at")
             .eq("email", email)
             .maybeSingle();
-          if (existing) return Response.json({ ok: true }, { headers: cors });
+          if (existing && existing.status !== "pending") {
+            return Response.json({ ok: true }, { headers: cors });
+          }
+          if (existing && !canResendConfirmation(existing.confirm_sent_at, Date.now())) {
+            return Response.json({ ok: true }, { headers: cors });
+          }
 
-          const { error } = await supabaseAdmin
-            .from("newsletter_subscribers")
-            .insert({ email, status: "active", source: "site" });
-          // 23505: another request added the same address first — nothing to do.
-          if (error?.code === "23505") return Response.json({ ok: true }, { headers: cors });
-          if (error) throw error;
+          const token = newConfirmToken();
+          const hash = await hashConfirmToken(token);
+          const sentAt = new Date().toISOString();
+          let rowId: string;
+          if (existing) {
+            const { error } = await supabaseAdmin
+              .from("newsletter_subscribers")
+              .update({ confirm_token_hash: hash, confirm_sent_at: sentAt })
+              .eq("id", existing.id)
+              .eq("status", "pending");
+            if (error) throw error;
+            rowId = existing.id;
+          } else {
+            const { data: inserted, error } = await supabaseAdmin
+              .from("newsletter_subscribers")
+              .insert({ email, status: "pending", source: "site", confirm_token_hash: hash, confirm_sent_at: sentAt })
+              .select("id")
+              .single();
+            // 23505: another request added the same address first — nothing to do.
+            if (error?.code === "23505") return Response.json({ ok: true }, { headers: cors });
+            if (error || !inserted) throw error ?? new Error("insert failed");
+            rowId = inserted.id;
+          }
 
+          // The link points at the site the visitor signed up on (already checked
+          // against the allowed list above), otherwise at the public address.
+          const origin = request.headers.get("origin");
+          const base = origin ? new URL(origin).origin : SITE_URL;
           try {
             const { sendTemplateEmail } = await import("@/lib/email-templates/send-email");
-            await sendTemplateEmail("newsletter-welcome", email, {
-              idempotencyKey: `newsletter-welcome-${email}`,
+            await sendTemplateEmail("newsletter-confirm", email, {
+              templateData: { confirmUrl: `${base}/email/confirm?token=${token}` },
+              idempotencyKey: `newsletter-confirm-${hash}`,
             });
           } catch (e) {
-            // Never fail the subscribe just because the welcome mail balked.
-            console.error("welcome email send failed", e);
+            // Let the visitor ask again instead of waiting a day for a mail that never left.
+            console.error("confirmation email send failed", e instanceof Error ? e.message : String(e));
+            await supabaseAdmin
+              .from("newsletter_subscribers")
+              .update({ confirm_sent_at: null, confirm_token_hash: null })
+              .eq("id", rowId)
+              .eq("status", "pending");
           }
 
           return Response.json({ ok: true }, { headers: cors });

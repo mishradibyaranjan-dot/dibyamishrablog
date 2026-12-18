@@ -37,7 +37,7 @@ Private file store           resume originals, no public read
 | Admin MFA | jobs admin functions require an authenticator session | `src/lib/jobs` |
 | Data | row-level protection on all public tables; server-only tables have no client policies | database |
 | Files | resume originals quarantined in a private store; PDF structure checks; no malware scanner | `src/lib/career` |
-| Forms | spam-domain and disposable-address rejection with general messages; add-only newsletter | `/api/public/contact`, `/api/public/newsletter` |
+| Forms | spam-domain and disposable-address rejection with general messages; newsletter sign-up confirmed by an emailed link before any issue is sent | `/api/public/contact`, `/api/public/newsletter` |
 | AI | keys server-side only; evidence-only outputs; 60 interview requests per account per day; classification paused on failure | `src/lib/ai-gateway.server.ts`, `src/lib/jobs/classify.server.ts` |
 | Outbound | job feeds from registered official sources; redirects checked against provider allowlists | `src/lib/jobs` |
 | Monitoring | Security Center, security events, visitor audit, spam audit | `/admin/*` |
