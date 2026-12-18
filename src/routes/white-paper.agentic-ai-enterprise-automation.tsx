@@ -691,7 +691,7 @@ function WhitePaper() {
                 Enterprise Automation · Agentic AI · GenAI · MLOps
               </p>
               <p className="mt-4 text-base text-foreground">
-                Dibya is a technology and engineering leader with 19+ years of experience leading
+                Dibya is a technology and engineering leader with 20+ years of experience leading
                 large-scale engineering organizations, cloud transformation programs, AI-driven
                 product initiatives, and enterprise platform modernization across Shipping, BFSI,
                 Insurance, and Enterprise SaaS.
