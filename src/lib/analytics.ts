@@ -25,6 +25,8 @@ export type AnalyticsEventName =
   | "contact_submit"
   | "calendar_click"
   | "linkedin_click"
+  | "resume_download"
+  | "recruiter_action_click"
   | "github_click"
   | "search_query"
   | "ai_assistant_open"

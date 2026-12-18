@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { ResumeDownloadLink } from "@/components/portfolio/ResumeDownloadLink";
 import { Download, Loader2, Lock, Sparkles } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
 
@@ -64,12 +65,14 @@ export function LeadMagnet({
             <p className="text-sm text-muted-foreground">
               The briefing will land in your inbox monthly. Download your copy below.
             </p>
-            <a
-              href={downloadHref}
+            <ResumeDownloadLink
+              location={source}
+              docKey={new URLSearchParams(downloadHref.split("?")[1] ?? "").get("doc") ?? "enterprise-brief"}
+              filename="Intelligent-Enterprise-Brief.pdf"
               className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-brand-gradient px-5 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
             >
               <Download className="h-4 w-4" /> {downloadLabel}
-            </a>
+            </ResumeDownloadLink>
           </div>
         ) : (
           <form

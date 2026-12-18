@@ -28,3 +28,6 @@
 - Deferred assistant loading retains the existing transport, account-scoped persistence and first-session greeting; the lightweight launcher is available immediately so optional chat code does not block first paint.
 - Shared contextual navigation uses only existing public destinations and never links guessed or role-restricted parents; this preserves bookmarked routes and authorization boundaries.
 - Homepage social metadata and the Future hero use the same CDN-hosted share-sized image through the shared image registry; this keeps absolute preview URLs aligned with visible artwork.
+- /sitemap.xml is an index of four section sitemaps (profile, projects, insights, jobs) built by `src/lib/sitemap.ts`; job entries use the employer posting date as lastmod because row update times change on every refresh.
+- Structured data names Dibya through the single Person identity in `src/lib/person-schema.ts`; pages reference its ID instead of repeating profile facts, so records cannot drift.
+- Documents behind `/api/download/pdf` are fetched through `src/lib/protected-download.ts` (session bearer) because plain links cannot carry sign-in.

@@ -43,6 +43,10 @@ import { Route as ResearchRouteImport } from './routes/research'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ResumeAnalyzerRouteImport } from './routes/resume-analyzer'
 import { Route as RssDotxmlRouteImport } from './routes/rss[.]xml'
+import { Route as SitemapInsightsDotxmlRouteImport } from './routes/sitemap-insights[.]xml'
+import { Route as SitemapJobsDotxmlRouteImport } from './routes/sitemap-jobs[.]xml'
+import { Route as SitemapProfileDotxmlRouteImport } from './routes/sitemap-profile[.]xml'
+import { Route as SitemapProjectsDotxmlRouteImport } from './routes/sitemap-projects[.]xml'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SupplyChainAiRouteImport } from './routes/supply-chain-ai'
 import { Route as TermsRouteImport } from './routes/terms'
@@ -266,6 +270,26 @@ const ResumeAnalyzerRoute = ResumeAnalyzerRouteImport.update({
 const RssDotxmlRoute = RssDotxmlRouteImport.update({
   id: '/rss.xml',
   path: '/rss.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapInsightsDotxmlRoute = SitemapInsightsDotxmlRouteImport.update({
+  id: '/sitemap-insights.xml',
+  path: '/sitemap-insights.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapJobsDotxmlRoute = SitemapJobsDotxmlRouteImport.update({
+  id: '/sitemap-jobs.xml',
+  path: '/sitemap-jobs.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapProfileDotxmlRoute = SitemapProfileDotxmlRouteImport.update({
+  id: '/sitemap-profile.xml',
+  path: '/sitemap-profile.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapProjectsDotxmlRoute = SitemapProjectsDotxmlRouteImport.update({
+  id: '/sitemap-projects.xml',
+  path: '/sitemap-projects.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -589,6 +613,10 @@ export interface FileRoutesByFullPath {
   '/reset-password': typeof ResetPasswordRoute
   '/resume-analyzer': typeof ResumeAnalyzerRoute
   '/rss.xml': typeof RssDotxmlRoute
+  '/sitemap-insights.xml': typeof SitemapInsightsDotxmlRoute
+  '/sitemap-jobs.xml': typeof SitemapJobsDotxmlRoute
+  '/sitemap-profile.xml': typeof SitemapProfileDotxmlRoute
+  '/sitemap-projects.xml': typeof SitemapProjectsDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/supply-chain-ai': typeof SupplyChainAiRoute
   '/terms': typeof TermsRoute
@@ -678,6 +706,10 @@ export interface FileRoutesByTo {
   '/reset-password': typeof ResetPasswordRoute
   '/resume-analyzer': typeof ResumeAnalyzerRoute
   '/rss.xml': typeof RssDotxmlRoute
+  '/sitemap-insights.xml': typeof SitemapInsightsDotxmlRoute
+  '/sitemap-jobs.xml': typeof SitemapJobsDotxmlRoute
+  '/sitemap-profile.xml': typeof SitemapProfileDotxmlRoute
+  '/sitemap-projects.xml': typeof SitemapProjectsDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/supply-chain-ai': typeof SupplyChainAiRoute
   '/terms': typeof TermsRoute
@@ -769,6 +801,10 @@ export interface FileRoutesById {
   '/reset-password': typeof ResetPasswordRoute
   '/resume-analyzer': typeof ResumeAnalyzerRoute
   '/rss.xml': typeof RssDotxmlRoute
+  '/sitemap-insights.xml': typeof SitemapInsightsDotxmlRoute
+  '/sitemap-jobs.xml': typeof SitemapJobsDotxmlRoute
+  '/sitemap-profile.xml': typeof SitemapProfileDotxmlRoute
+  '/sitemap-projects.xml': typeof SitemapProjectsDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/supply-chain-ai': typeof SupplyChainAiRoute
   '/terms': typeof TermsRoute
@@ -860,6 +896,10 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/resume-analyzer'
     | '/rss.xml'
+    | '/sitemap-insights.xml'
+    | '/sitemap-jobs.xml'
+    | '/sitemap-profile.xml'
+    | '/sitemap-projects.xml'
     | '/sitemap.xml'
     | '/supply-chain-ai'
     | '/terms'
@@ -949,6 +989,10 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/resume-analyzer'
     | '/rss.xml'
+    | '/sitemap-insights.xml'
+    | '/sitemap-jobs.xml'
+    | '/sitemap-profile.xml'
+    | '/sitemap-projects.xml'
     | '/sitemap.xml'
     | '/supply-chain-ai'
     | '/terms'
@@ -1039,6 +1083,10 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/resume-analyzer'
     | '/rss.xml'
+    | '/sitemap-insights.xml'
+    | '/sitemap-jobs.xml'
+    | '/sitemap-profile.xml'
+    | '/sitemap-projects.xml'
     | '/sitemap.xml'
     | '/supply-chain-ai'
     | '/terms'
@@ -1130,6 +1178,10 @@ export interface RootRouteChildren {
   ResetPasswordRoute: typeof ResetPasswordRoute
   ResumeAnalyzerRoute: typeof ResumeAnalyzerRoute
   RssDotxmlRoute: typeof RssDotxmlRoute
+  SitemapInsightsDotxmlRoute: typeof SitemapInsightsDotxmlRoute
+  SitemapJobsDotxmlRoute: typeof SitemapJobsDotxmlRoute
+  SitemapProfileDotxmlRoute: typeof SitemapProfileDotxmlRoute
+  SitemapProjectsDotxmlRoute: typeof SitemapProjectsDotxmlRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SupplyChainAiRoute: typeof SupplyChainAiRoute
   TermsRoute: typeof TermsRoute
@@ -1411,6 +1463,34 @@ declare module '@tanstack/react-router' {
       path: '/rss.xml'
       fullPath: '/rss.xml'
       preLoaderRoute: typeof RssDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap-insights.xml': {
+      id: '/sitemap-insights.xml'
+      path: '/sitemap-insights.xml'
+      fullPath: '/sitemap-insights.xml'
+      preLoaderRoute: typeof SitemapInsightsDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap-jobs.xml': {
+      id: '/sitemap-jobs.xml'
+      path: '/sitemap-jobs.xml'
+      fullPath: '/sitemap-jobs.xml'
+      preLoaderRoute: typeof SitemapJobsDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap-profile.xml': {
+      id: '/sitemap-profile.xml'
+      path: '/sitemap-profile.xml'
+      fullPath: '/sitemap-profile.xml'
+      preLoaderRoute: typeof SitemapProfileDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap-projects.xml': {
+      id: '/sitemap-projects.xml'
+      path: '/sitemap-projects.xml'
+      fullPath: '/sitemap-projects.xml'
+      preLoaderRoute: typeof SitemapProjectsDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap.xml': {
@@ -1888,6 +1968,10 @@ const rootRouteChildren: RootRouteChildren = {
   ResetPasswordRoute: ResetPasswordRoute,
   ResumeAnalyzerRoute: ResumeAnalyzerRoute,
   RssDotxmlRoute: RssDotxmlRoute,
+  SitemapInsightsDotxmlRoute: SitemapInsightsDotxmlRoute,
+  SitemapJobsDotxmlRoute: SitemapJobsDotxmlRoute,
+  SitemapProfileDotxmlRoute: SitemapProfileDotxmlRoute,
+  SitemapProjectsDotxmlRoute: SitemapProjectsDotxmlRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SupplyChainAiRoute: SupplyChainAiRoute,
   TermsRoute: TermsRoute,

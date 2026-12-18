@@ -49,7 +49,7 @@ export const Route = createFileRoute("/white-paper/agentic-ai-enterprise-automat
           "@context": "https://schema.org",
           "@type": "Article",
           headline: "How Agentic AI Is Changing Enterprise Automation",
-          author: { "@type": "Person", name: "Dibya Ranjan Mishra" },
+          author: { "@type": "Person", "@id": "https://www.dibyamishra.co.in/#person", name: "Dibya Ranjan Mishra" },
           description:
             "A white paper on how Agentic AI is reshaping enterprise automation, workflows, governance, and ROI.",
           url: CANONICAL,

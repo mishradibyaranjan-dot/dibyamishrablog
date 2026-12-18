@@ -39,3 +39,5 @@
 
 - [x] Studio redesign: new header, home hero, footer visible for all saved themes (28 Oct 2026)
 - [ ] Studio redesign: page-specific compositions for inner pages (jobs, about, research, admin) beyond shared header/footer/type/colour
+- [x] SEO architect brief: home title/heading, sitemap index with four sections, single Person identity + ProfilePage, share images, recruiter actions with consent-gated tracking, working sign-in resume download, personal products from DIAA site; 70 pages + 56 jobs audited, 143 tests; report in Files. Not published.
+- [ ] SEO brief follow-ups: owner to confirm PMP/onsite wording and two name-only projects; duplicate July newsletter title, long descriptions, performance pass and post-publish preview/Search Console checks remain.

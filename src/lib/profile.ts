@@ -56,6 +56,7 @@ export const certifications: Certification[] = [
   { name: "Google Cloud Foundations — LinkedIn", category: "Cloud", year: "2025" },
   { name: "SAFe 6.0 — Scaled Agile Framework Complete Course", category: "Leadership", year: "2025" },
   { name: "CSM — Certified Scrum Master, Scrum Alliance", category: "Leadership", year: "2017" },
+  { name: "PMP — Project Management Professional, PMI", category: "Delivery" },
   { name: "Lean Six Sigma Foundations — PMIEF & LinkedIn", category: "Leadership" },
   { name: "Building High-Performance Teams", category: "Leadership" },
   { name: "Strategic Project Risk Management", category: "Delivery" },
@@ -74,4 +75,21 @@ export const languages = [
   { name: "Hindi", level: "C1 — Advanced" },
   { name: "Bengali", level: "A2 — Elementary" },
   { name: "Punjabi", level: "A1 — Beginner" },
+];
+
+// Countries where Dibya has worked onsite with clients, as stated by him (Dec 2026).
+export const onsiteCountries = ["United States", "United Kingdom", "Hong Kong"];
+
+// Dibya's own products, built through DIAA IT Solutions Pvt. Ltd. and independent of any
+// employer. Names, descriptions and links are taken from diaaitsolutions.com/products (Dec 2026).
+const diaa = (slug: string) => `https://diaaitsolutions.com/products/${slug}`;
+export const personalProjects: { name: string; description?: string; url?: string }[] = [
+  { name: "DIAASmartDealAI", description: "Compares the same product across Indian shopping platforms and shows each retailer's live price side by side.", url: diaa("diaasmartdealai") },
+  { name: "ReAssure360", description: "Points AI agents at authorized URLs and environments to produce evidence-backed release readiness reports.", url: diaa("reassure360") },
+  { name: "RelookBoard360", description: "Turns Jira and Azure DevOps delivery data into forecasts and early-warning risk signals.", url: diaa("relookboard360") },
+  { name: "Resolve24x7", description: "AI service desk that answers repetitive support requests, classifies tickets and tracks SLAs.", url: diaa("resolve24x7") },
+  { name: "Roster24x7", description: "Generates fair, coverage-complete shift rosters for 24×7 teams.", url: diaa("roster24x7") },
+  { name: "ReleasePilot24x7", description: "Plans, validates, executes and monitors enterprise software releases with automated checks and rollback.", url: diaa("releasepilot24x7") },
+  { name: "Digital Product Passport" },
+  { name: "AI-powered control towers" },
 ];

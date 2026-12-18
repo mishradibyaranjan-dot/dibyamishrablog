@@ -1,4 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { personNode, personRef } from "@/lib/person-schema";
 import {
   Link,
   createRootRouteWithContext,
@@ -14,6 +15,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { A11Y_BOOTSTRAP } from "../lib/a11y-prefs";
 import { SiteLayout } from "../components/layout/SiteLayout";
+import { Toaster } from "@/components/ui/sonner";
 
 function NotFoundComponent() {
   return (
@@ -150,7 +152,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               url: "https://www.dibyamishra.co.in",
               description:
                 "Advisory and engineering leadership on AI, Agentic AI, cloud-native platforms, SaaS architecture and delivery transformation.",
-              founder: { "@type": "Person", name: "Dibya Ranjan Mishra" },
+              founder: personRef,
               sameAs: [
                 "https://www.linkedin.com/in/dibya-mishra-55b94654",
                 "https://github.com/mishradibyaranjan-dot/",
@@ -164,9 +166,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
                 },
               ],
             },
+            personNode(),
             {
               "@type": "WebSite",
               "@id": "https://www.dibyamishra.co.in/#website",
+              about: personRef,
               url: "https://www.dibyamishra.co.in",
               name: "Dibya Ranjan Mishra",
               publisher: { "@id": "https://www.dibyamishra.co.in/#organization" },
@@ -246,6 +250,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <SiteLayout />
+      <Toaster />
     </QueryClientProvider>
   );
 }

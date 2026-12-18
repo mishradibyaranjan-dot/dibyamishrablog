@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { projects, caseStudies, categories } from "@/lib/content";
 import { cn } from "@/lib/utils";
+import { personalProjects } from "@/lib/profile";
 import { pageOgImages, SITE_ORIGIN } from "@/lib/og-images";
 import { breadcrumbScript } from "@/lib/breadcrumbs";
 import heroProjects from "@/assets/hero-projects.jpg";
@@ -49,9 +50,13 @@ export const Route = createFileRoute("/projects")({
             itemListElement: projects.map((p, i) => ({
               "@type": "ListItem",
               position: i + 1,
-              name: p.name,
+              item: { "@type": "CreativeWork", name: p.name, description: p.solution, keywords: p.tech.join(", "), about: p.area },
             })),
           },
+          hasPart: personalProjects.filter((p) => p.url).map((p) => ({
+            "@type": "SoftwareApplication", name: p.name, description: p.description, url: p.url, applicationCategory: "BusinessApplication",
+            creator: { "@id": "https://www.dibyamishra.co.in/#person" },
+          })),
         }),
       }, breadcrumbScript([{ name: "Projects", path: "/projects" }])],
     };
@@ -67,7 +72,7 @@ function Projects() {
 
   return (
     <>
-      {modern && <section className="projects-hero future-home-hero"><img src={enterpriseImage} alt="Connected cloud and intelligent enterprise architecture" width={1920} height={1024} fetchPriority="high" className="future-hero-image"/><div className="future-hero-copy"><p className="future-kicker">SELECTED WORK / ENTERPRISE TECHNOLOGY</p><h1>Engineering<br/>what’s next.</h1><p className="future-hero-description">Platforms, programs and transformations across AI, cloud, SaaS, data and engineering leadership.</p><a href="#project-directory" className="inline-flex items-center gap-2 font-semibold">Explore the portfolio<ArrowRight className="h-4 w-4"/></a></div><div className="future-hero-caption"><span>ARCHITECTURE WITH PURPOSE</span><span>MEASURABLE OUTCOMES</span></div></section>}
+      {modern && <section className="projects-hero future-home-hero"><img src={enterpriseImage} alt="Connected cloud and intelligent enterprise architecture" width={1920} height={1024} fetchPriority="high" className="future-hero-image"/><div className="future-hero-copy"><p className="future-kicker">SELECTED WORK / ENTERPRISE TECHNOLOGY</p><h1>Engineering <br/>what’s next.</h1><p className="future-hero-description">Platforms, programs and transformations across AI, cloud, SaaS, data and engineering leadership.</p><a href="#project-directory" className="inline-flex items-center gap-2 font-semibold">Explore the portfolio<ArrowRight className="h-4 w-4"/></a></div><div className="future-hero-caption"><span>ARCHITECTURE WITH PURPOSE</span><span>MEASURABLE OUTCOMES</span></div></section>}
       <Section id="project-directory" className="pb-6 pt-16 lg:pt-24">
         {!modern && <>
         <SectionHeader
@@ -176,6 +181,28 @@ function Projects() {
           {filtered.length === 0 && (
             <p className="text-muted-foreground">No projects in this category yet.</p>
           )}
+        </div>
+      </Section>
+
+      <Section className="pt-0">
+        <div className="rounded-lg border border-border bg-card p-7">
+          <p className="text-sm font-semibold text-primary">PERSONAL AI PROJECTS</p>
+          <h2 id="personal-projects-title" className="mt-2 text-2xl font-semibold">Independent products, built outside employer work</h2>
+          <p className="mt-3 max-w-3xl text-sm text-muted-foreground">
+            These are Dibya’s own products, built through DIAA IT Solutions Pvt. Ltd. They are separate from the employer and client programmes listed above and on the Experience page.
+          </p>
+          <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+            {personalProjects.map((p) => (
+              <li key={p.name} className="rounded-lg border border-border bg-background p-4 text-sm">
+                {p.url ? (
+                  <a href={p.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-primary underline">{p.name}</a>
+                ) : (
+                  <span className="font-semibold">{p.name}</span>
+                )}
+                {p.description && <p className="mt-1 text-muted-foreground">{p.description}</p>}
+              </li>
+            ))}
+          </ul>
         </div>
       </Section>
     </>

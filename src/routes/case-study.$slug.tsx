@@ -3,7 +3,7 @@ import { ContentCopyright } from "@/components/legal/ContentCopyright";
 import { ArrowRight, ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { Section } from "@/components/layout/Section";
 import { caseStudies, posts, type Post } from "@/lib/content";
-import { SITE_ORIGIN } from "@/lib/og-images";
+import { SITE_ORIGIN, pageOgImages, shareImageMeta } from "@/lib/og-images";
 import { breadcrumbScript } from "@/lib/breadcrumbs";
 
 export const Route = createFileRoute("/case-study/$slug")({
@@ -18,7 +18,7 @@ export const Route = createFileRoute("/case-study/$slug")({
       return { meta: [{ title: "Case study unavailable" }, { name: "robots", content: "noindex" }] };
     }
     const { study } = loaderData;
-    const title = `${study.title} — Case Study | Dibya Ranjan Mishra`;
+    const title = `${study.title} — Case Study`;
     return {
       meta: [
         { title },
@@ -27,7 +27,7 @@ export const Route = createFileRoute("/case-study/$slug")({
         { property: "og:description", content: study.executiveSummary.slice(0, 158) },
         { property: "og:url", content: url },
         { property: "og:type", content: "article" },
-        { name: "twitter:card", content: "summary_large_image" },
+        ...shareImageMeta(pageOgImages.caseStudies),
       ],
       links: [{ rel: "canonical", href: url }],
       scripts: [
@@ -43,7 +43,7 @@ export const Route = createFileRoute("/case-study/$slug")({
             headline: study.title,
             description: study.executiveSummary,
             url,
-            author: { "@type": "Person", name: "Dibya Ranjan Mishra" },
+            author: { "@type": "Person", "@id": "https://www.dibyamishra.co.in/#person", name: "Dibya Ranjan Mishra" },
           }),
         },
       ],

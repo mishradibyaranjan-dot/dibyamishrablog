@@ -1,4 +1,5 @@
 import { Link } from '@tanstack/react-router';
+import { ResumeDownloadLink } from "@/components/portfolio/ResumeDownloadLink";
 import { ArrowRight, ArrowUpRight, BriefcaseBusiness, FileSearch, GraduationCap, PlayCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Reveal } from '@/components/cinematic/Reveal';
@@ -79,8 +80,8 @@ export function HomeHero() {
         <div className="studio-hero-copy">
           <p className="studio-kicker"><span className="studio-live-dot" />Vice President &amp; Country Head · Crystal Tech Ventures</p>
           <h1 id="home-title">
-            <span className="studio-hero-name">Dibya Ranjan Mishra</span>
-            <span className="studio-hero-line">Enterprise AI,</span>
+            <span className="studio-hero-name">Dibya Ranjan Mishra</span>{" "}
+            <span className="studio-hero-line">Enterprise AI,</span>{" "}
             <span className="studio-hero-line">engineered to <em>ship.</em></span>
           </h1>
           <p className="studio-hero-summary">{profileSummary}</p>
@@ -110,12 +111,20 @@ export function HomeHero() {
         <OrbitGraphic />
       </div>
       <nav aria-label="Executive portfolio" className="studio-profile-links">
+        <ResumeDownloadLink location="home_hero" className="studio-profile-primary">Download resume<ArrowUpRight className="h-3 w-3" /></ResumeDownloadLink>
         {([
-          { to: '/about', label: 'Executive profile' }, { to: '/experience', label: 'Experience' },
-          { to: '/leadership', label: 'Leadership' }, { to: '/achievements', label: 'Achievements' },
-          { to: '/certifications', label: 'Certifications' }, { to: '/research', label: 'Insights' },
-        ] as const).map((item) => <Link key={item.to} to={item.to}>{item.label}</Link>)}
-        <a href="/api/download/pdf?doc=executive-summary">Download resume<ArrowUpRight className="h-3 w-3" /></a>
+          { to: '/experience', label: 'View professional experience', id: 'experience' },
+          { to: '/projects', label: 'Explore projects', id: 'projects' },
+          { to: '/contact', label: 'Schedule a discussion', id: 'schedule_discussion' },
+          { to: '/about', label: 'Executive profile', id: 'profile' },
+          { to: '/leadership', label: 'Leadership', id: 'leadership' },
+          { to: '/achievements', label: 'Achievements', id: 'achievements' },
+          { to: '/certifications', label: 'Certifications', id: 'certifications' },
+          { to: '/research', label: 'Insights', id: 'insights' },
+        ] as const).map((item) => (
+          <Link key={item.to} to={item.to} onClick={() => trackEvent('recruiter_action_click', { action: item.id })}>{item.label}</Link>
+        ))}
+        <a href="https://www.linkedin.com/in/dibya-mishra-55b94654" target="_blank" rel="noopener noreferrer" onClick={() => trackEvent('linkedin_click', { location: 'home_hero' })}>Connect on LinkedIn<ArrowUpRight className="h-3 w-3" /></a>
       </nav>
       <div className="studio-marquee" aria-hidden="true">
         <div className="studio-marquee-track">

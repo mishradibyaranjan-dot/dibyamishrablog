@@ -35,7 +35,7 @@ const securityMiddleware = createMiddleware().server(async ({ next, request }) =
       pathname.startsWith("/lovable/") ||
       pathname === "/favicon.ico" ||
       pathname === "/robots.txt" ||
-      pathname === "/sitemap.xml"
+      /^\/sitemap(-[a-z]+)?\.xml$/.test(pathname)
     ) {
       return next();
     }

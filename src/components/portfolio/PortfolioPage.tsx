@@ -1,4 +1,5 @@
 import { shareImageMeta } from "@/lib/og-images";
+import { ResumeDownloadLink } from "@/components/portfolio/ResumeDownloadLink";
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { Section } from "@/components/layout/Section";
@@ -29,7 +30,7 @@ export function PortfolioPage({ eyebrow, title, intro, children }: { eyebrow: st
       <Section className="portfolio-content pt-4">{children}</Section>
       <Section className="pt-0">
         <div className="flex flex-wrap gap-3 rounded-2xl border border-border bg-card p-6">
-          <Button asChild><a href="/api/download/pdf?doc=executive-summary">Download Resume</a></Button>
+          <Button asChild><ResumeDownloadLink location="portfolio_footer">Download Resume</ResumeDownloadLink></Button>
           <Button asChild variant="outline"><Link to="/blog">Leadership Insights</Link></Button>
           <Button asChild variant="outline"><Link to="/contact">Contact Me</Link></Button>
         </div>

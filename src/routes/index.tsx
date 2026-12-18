@@ -32,26 +32,21 @@ import cardProjects from "@/assets/collab-projects.jpg";
 import { HomeHero, WorkspaceShowcase } from '@/components/marketing/HomeHero';
 import { pageOgImages } from '@/lib/og-images';
 import { keyAchievements, profileSummary, timeline } from '@/lib/profile';
+import { personRef } from '@/lib/person-schema';
+
+const HOME_TITLE = "Dibya Ranjan Mishra | Vice President & Global Delivery Leader";
+const HOME_DESC =
+  "Technology executive specializing in engineering leadership, global delivery, enterprise AI, cloud transformation and scalable SaaS platforms.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Dibya Ranjan Mishra — AI, Cloud & Engineering Leadership" },
-      {
-        name: "description",
-        content:
-          "Vice President & Country Head at Crystal Tech Ventures. Shipping Agentic AI, multi-tenant SaaS and cloud-native retail supply chain systems.",
-      },
-      {
-        property: "og:title",
-        content:
-          "Dibya Ranjan Mishra — Vice President & Country Head | AI, Cloud & SaaS Leader",
-      },
-      {
-        property: "og:description",
-        content:
-          "20+ years. Shipping Agentic AI in retail supply chains, RAG systems and multi-tenant SaaS at enterprise scale.",
-      },
+      { title: HOME_TITLE },
+      { name: "description", content: HOME_DESC },
+      { property: "og:title", content: HOME_TITLE },
+      { property: "og:description", content: HOME_DESC },
+      { name: "twitter:title", content: HOME_TITLE },
+      { name: "twitter:description", content: HOME_DESC },
       { property: "og:url", content: "https://www.dibyamishra.co.in/" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -66,23 +61,15 @@ export const Route = createFileRoute("/")({
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
-          "@type": "Person",
-          name: "Dibya Ranjan Mishra",
-          jobTitle: "Vice President & Country Head",
-          worksFor: { "@type": "Organization", name: "Crystal Tech Ventures" },
+          "@type": "ProfilePage",
+          "@id": "https://www.dibyamishra.co.in/#profilepage",
           url: "https://www.dibyamishra.co.in/",
-          knowsAbout: [
-            "Agentic AI",
-            "Generative AI",
-            "Retrieval Augmented Generation",
-            "Cloud Architecture",
-            "Multi-tenant SaaS",
-            "Engineering Leadership",
-          ],
-          sameAs: [
-            "https://www.linkedin.com/in/dibya-mishra-55b94654",
-            "https://github.com/mishradibyaranjan-dot/",
-          ],
+          name: HOME_TITLE,
+          description: HOME_DESC,
+          inLanguage: "en",
+          isPartOf: { "@id": "https://www.dibyamishra.co.in/#website" },
+          primaryImageOfPage: pageOgImages.home,
+          mainEntity: personRef,
         }),
       },
     ],

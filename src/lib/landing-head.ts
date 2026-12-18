@@ -32,7 +32,7 @@ export function landingHead(page: LandingPageContent) {
           name: page.title,
           description: page.metaDescription,
           url,
-          author: { "@type": "Person", name: "Dibya Ranjan Mishra", url: `${SITE_ORIGIN}/about` },
+          author: { "@type": "Person", "@id": "https://www.dibyamishra.co.in/#person", name: "Dibya Ranjan Mishra", url: `${SITE_ORIGIN}/about` },
           about: page.eyebrow,
         }),
       },

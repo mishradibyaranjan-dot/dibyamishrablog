@@ -1,5 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { timeline, skillGroups, education, keyAchievements, categories, certifications, summaryCert, languages, type Category } from "@/lib/profile";
+import { ResumeDownloadLink } from "@/components/portfolio/ResumeDownloadLink";
+import { timeline, skillGroups, education, keyAchievements, categories, certifications, summaryCert, languages, onsiteCountries, type Category } from "@/lib/profile";
+
+const onsiteList = new Intl.ListFormat("en", { style: "long", type: "conjunction" }).format(onsiteCountries.map((c) => (c === "Hong Kong" ? c : `the ${c}`)));
 import { Section, SectionHeader } from "@/components/layout/Section";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -16,20 +19,21 @@ import { Award, Briefcase, GraduationCap, Globe, Search } from "lucide-react";
 import photoAsset from "@/assets/dibya-mishra.png.asset.json";
 import * as React from "react";
 import { breadcrumbScript } from "@/lib/breadcrumbs";
+import { PERSON_ID } from "@/lib/person-schema";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
       { title: "About Dibya Ranjan Mishra — Engineering Leader" },
-      { name: "description", content: "VP Engineering with 20+ years leading 500+ engineers and $28M+ budgets across Shipping, BFSI, Insurance and SaaS." },
+      { name: "description", content: "Vice President & Country Head with 20+ years leading 500+ engineers and $28M+ budgets across Shipping, BFSI, Insurance and SaaS." },
       { property: "og:title", content: "About Dibya Ranjan Mishra — Engineering Leader" },
-      { property: "og:description", content: "VP Engineering with 20+ years, 500+ engineers, $28M+ budgets, and AI/Cloud transformation across global enterprises." },
+      { property: "og:description", content: "Technology executive with 20+ years, 500+ engineers, $28M+ budgets, and AI/Cloud transformation across global enterprises." },
       { property: "og:url", content: "https://www.dibyamishra.co.in/about" },
       { property: "og:type", content: "profile" },
       { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/pI8mCXobICTShgzD4uthW89NKmv1/social-images/social-1781504443585-picofme_(4).webp" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "About Dibya Ranjan Mishra — Engineering Leader" },
-      { name: "twitter:description", content: "VP Engineering with 20+ years, 500+ engineers, and AI/Cloud transformation across global enterprises." },
+      { name: "twitter:description", content: "Technology executive with 20+ years, 500+ engineers, and AI/Cloud transformation across global enterprises." },
       { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/pI8mCXobICTShgzD4uthW89NKmv1/social-images/social-1781504443585-picofme_(4).webp" },
 
     ],
@@ -39,6 +43,7 @@ export const Route = createFileRoute("/about")({
       children: JSON.stringify({
         "@context": "https://schema.org",
         "@type": "Person",
+        "@id": PERSON_ID,
         name: "Dibya Ranjan Mishra",
         givenName: "Dibya",
         familyName: "Mishra",
@@ -108,16 +113,6 @@ export const Route = createFileRoute("/about")({
           occupationLocation: {
             "@type": "City",
             name: "Hyderabad",
-          },
-          estimatedSalary: {
-            "@type": "MonetaryAmount",
-            currency: "INR",
-            value: {
-              "@type": "QuantitativeValue",
-              minValue: 0,
-              maxValue: 0,
-              unitText: "YEAR",
-            },
           },
           experienceRequirements: "20+ years",
           skills: [
@@ -247,10 +242,13 @@ function About() {
               (AWS · Azure · GCP), AI/ML & Agentic AI, DevSecOps/MLOps, and vessel/fleet & supply
               chain platforms. Based in Hyderabad, India · dibyam1983@gmail.com · +91 73372 22545.
             </p>
+            <p className="mt-4 text-muted-foreground">
+              Onsite client engagements in {onsiteList}. PMP, CSM and SAFe certified.
+            </p>
 
             <div className="mt-7 flex flex-wrap gap-2">
               <Button asChild className="bg-brand-gradient text-white">
-                <a href="/api/download/pdf?doc=executive-summary">Download resume (PDF)</a>
+                <ResumeDownloadLink location="about_intro">Download resume (PDF)</ResumeDownloadLink>
               </Button>
               <Button asChild variant="outline">
                 <a href="https://bold.pro/my/dibya-mishra-260203120923" target="_blank" rel="noreferrer">Full Portfolio</a>
@@ -322,7 +320,7 @@ function About() {
           </div>
           <div className="flex flex-wrap gap-2">
             <Button asChild className="bg-brand-gradient text-white">
-              <a href="/api/download/pdf?doc=executive-summary">Download PDF</a>
+              <ResumeDownloadLink location="about_resume_card">Download PDF</ResumeDownloadLink>
             </Button>
             <Button asChild variant="outline">
               <Link to="/repository">Browse repository</Link>
