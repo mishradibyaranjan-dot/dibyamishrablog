@@ -1,4 +1,4 @@
-1 finding is failing in the stored review. The scanners are stale relative to the latest project changes, so these results need verification before corrections.
+1 finding remains failing pending the homepage title decision. The homepage description now leads with enterprise AI, engineering leadership and global delivery; browser checks confirmed matching search, Open Graph, Twitter and ProfilePage descriptions. The previously approved title is unchanged until the owner answers whether it may be replaced. The composite finding is not marked fixed while that decision remains open.
 
 | Finding | Level | State |
 |---|---|---|
