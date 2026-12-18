@@ -1,8 +1,8 @@
-1 finding remains failing pending the homepage title decision. The homepage description now leads with enterprise AI, engineering leadership and global delivery; browser checks confirmed matching search, Open Graph, Twitter and ProfilePage descriptions. The previously approved title is unchanged until the owner answers whether it may be replaced. The composite finding is not marked fixed while that decision remains open.
+0 findings remain failing in this stored review. The owner-approved title “Dibya Ranjan Mishra | Enterprise AI & Engineering Leadership” and the revised description were verified in the running homepage across search, Open Graph, Twitter and ProfilePage metadata. The custom-domain canonical is unchanged. The correction is recorded as fixed awaiting scanner verification, not a scanner passing verdict; nothing has been published.
 
 | Finding | Level | State |
 |---|---|---|
-| Strengthen the homepage search snippet | low | failing |
+| Strengthen the homepage search snippet | low | fixed |
 | Public pages have descriptive content and controls | low | passing |
 | Search titles and descriptions are informative | low | passing |
 | Share previews describe the site clearly | low | passing |

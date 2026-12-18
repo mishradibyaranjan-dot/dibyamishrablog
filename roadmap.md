@@ -1,5 +1,5 @@
 # Roadmap
-- [ ] Approved SEO snippet correction: description improved and browser-verified across search/social/structured previews; 177 tests pass. Title change and complete finding resolution await the owner's answer to the Homepage title question. Not published.
+- [x] Approved SEO snippet correction: AI-focused title applied and browser-verified across search, Open Graph, Twitter and ProfilePage; revised description and custom-domain canonical verified. Build OK. Finding recorded fixed awaiting rescan. Not published.
 - [x] Current SEO heading finding: clarified home/advisory/case-studies/certifications headings and job-directory error headings; 25 public/error pages verified with one visible H1, desktop/mobile home checked, 143 tests passed. Recorded fixed awaiting rescan; not published.
 - [x] Monitoring: isolated authenticated source dispatch, bounded streaming feeds and batched writes, database dedupe and interrupted-lease recovery implemented; 57 targeted tests passed. Real OpenAI refresh fetched 808/accepted 76/closed 3 with released lease; 76 jobs read back publicly. Preview build OK.
 - [ ] Monitoring production acceptance: database HTTP fan-out and scheduled memory recovery require authorized publication and an observed complete scheduled run; nothing published.

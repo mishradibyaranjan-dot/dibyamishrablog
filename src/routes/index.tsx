@@ -34,7 +34,7 @@ import { pageOgImages } from '@/lib/og-images';
 import { keyAchievements, profileSummary, timeline } from '@/lib/profile';
 import { personRef } from '@/lib/person-schema';
 
-const HOME_TITLE = "Dibya Ranjan Mishra | Vice President & Global Delivery Leader";
+const HOME_TITLE = "Dibya Ranjan Mishra | Enterprise AI & Engineering Leadership";
 const HOME_DESC =
   "Explore Dibya Ranjan Mishra’s enterprise AI, engineering leadership and global delivery expertise, with 20+ years in cloud transformation and GCC setup.";
 
