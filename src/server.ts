@@ -2,6 +2,7 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
+import { applyOriginGuard } from "./lib/origin-guard.server";
 import { applySecurityHeaders } from "./lib/security-headers";
 
 type ServerEntry = {
@@ -41,8 +42,12 @@ async function normalizeCatastrophicSsrResponse(response: Response): Promise<Res
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
+      // Origin protection runs first: with enforcement on, anything that did
+      // not come through the security gateway stops here.
+      const guarded = await applyOriginGuard(request);
+      if ("response" in guarded) return applySecurityHeaders(guarded.response);
       const handler = await getServerEntry();
-      const response = await handler.fetch(request, env, ctx);
+      const response = await handler.fetch(guarded.request, env, ctx);
       return applySecurityHeaders(await normalizeCatastrophicSsrResponse(response));
     } catch (error) {
       console.error(error);

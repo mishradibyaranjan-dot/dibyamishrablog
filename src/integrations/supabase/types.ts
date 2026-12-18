@@ -2394,6 +2394,10 @@ export type Database = {
         }
         Returns: string
       }
+      security_posture_summary: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
     }
     Enums: {
       app_role: "admin" | "user"

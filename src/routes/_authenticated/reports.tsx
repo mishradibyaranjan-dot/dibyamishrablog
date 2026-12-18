@@ -148,7 +148,7 @@ function Reports() {
   }
 
   return (
-    <Section className="reports-workspace pb-12 pt-16 lg:pt-24"><nav aria-label="Administration workspace" className="workspace-navigation"><Button variant="secondary" asChild><Link to="/reports" aria-current="page">Analytics</Link></Button><Button variant="ghost" asChild><Link to="/admin/contact-enquiries">Enquiries</Link></Button><Button variant="ghost" asChild><Link to="/admin/security-events">Security</Link></Button><Button variant="ghost" asChild><Link to="/admin/docs">Documentation</Link></Button></nav>
+    <Section className="reports-workspace pb-12 pt-16 lg:pt-24"><nav aria-label="Administration workspace" className="workspace-navigation"><Button variant="secondary" asChild><Link to="/reports" aria-current="page">Analytics</Link></Button><Button variant="ghost" asChild><Link to="/admin/contact-enquiries">Enquiries</Link></Button><Button variant="ghost" asChild><Link to="/admin/security-center">Security</Link></Button><Button variant="ghost" asChild><Link to="/admin/docs">Documentation</Link></Button></nav>
       <SectionHeader
         as="h1"
         eyebrow="Admin"

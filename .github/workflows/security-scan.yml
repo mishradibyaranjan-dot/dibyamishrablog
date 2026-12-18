@@ -35,6 +35,26 @@ jobs:
       - name: Run security scan
         run: bun run security:scan
 
+  security-tests:
+    name: Security and regression tests (blocks on failures)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      # Origin protection, security headers, access-control guards, Security
+      # Center status rules and the existing regression suite.
+      - name: Run test suite
+        run: bunx vitest run --maxWorkers=2
+
   visitor-tracking:
     name: Visitor tracking RLS guard (blocks on regressions)
     runs-on: ubuntu-latest

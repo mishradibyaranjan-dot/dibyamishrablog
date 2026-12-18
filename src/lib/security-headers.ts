@@ -42,6 +42,9 @@ export const SECURITY_HEADERS: Readonly<Record<string, string>> = Object.freeze(
   "Cross-Origin-Opener-Policy": "same-origin",
 });
 
+/** Response headers that only reveal what software is running. */
+export const IDENTIFYING_HEADERS = ["X-Powered-By", "X-AspNet-Version", "X-Runtime"] as const;
+
 /**
  * Apply security headers to a Response. Existing values are preserved
  * (handlers may opt into stricter values per-route).
@@ -51,6 +54,8 @@ export function applySecurityHeaders(response: Response): Response {
   for (const [name, value] of Object.entries(SECURITY_HEADERS)) {
     if (!headers.has(name)) headers.set(name, value);
   }
+  // Do not advertise the software that produced the response.
+  for (const name of IDENTIFYING_HEADERS) headers.delete(name);
   return new Response(response.body, {
     status: response.status,
     statusText: response.statusText,

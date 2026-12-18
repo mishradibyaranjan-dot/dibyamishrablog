@@ -77,6 +77,7 @@ import { Route as AuthenticatedAdminContactEnquiriesRouteImport } from './routes
 import { Route as AuthenticatedAdminDocsRouteImport } from './routes/_authenticated/admin/docs'
 import { Route as AuthenticatedAdminJobsRouteImport } from './routes/_authenticated/admin/jobs'
 import { Route as AuthenticatedAdminNewsletterJobsRouteImport } from './routes/_authenticated/admin/newsletter-jobs'
+import { Route as AuthenticatedAdminSecurityCenterRouteImport } from './routes/_authenticated/admin/security-center'
 import { Route as AuthenticatedAdminSecurityEventsRouteImport } from './routes/_authenticated/admin/security-events'
 import { Route as AuthenticatedAdminSpamAuditRouteImport } from './routes/_authenticated/admin/spam-audit'
 import { Route as AuthenticatedAdminVisitorAuditRouteImport } from './routes/_authenticated/admin/visitor-audit'
@@ -449,6 +450,12 @@ const AuthenticatedAdminNewsletterJobsRoute =
     path: '/newsletter-jobs',
     getParentRoute: () => AuthenticatedAdminRouteRoute,
   } as any)
+const AuthenticatedAdminSecurityCenterRoute =
+  AuthenticatedAdminSecurityCenterRouteImport.update({
+    id: '/security-center',
+    path: '/security-center',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
 const AuthenticatedAdminSecurityEventsRoute =
   AuthenticatedAdminSecurityEventsRouteImport.update({
     id: '/security-events',
@@ -647,6 +654,7 @@ export interface FileRoutesByFullPath {
   '/admin/docs': typeof AuthenticatedAdminDocsRoute
   '/admin/jobs': typeof AuthenticatedAdminJobsRoute
   '/admin/newsletter-jobs': typeof AuthenticatedAdminNewsletterJobsRoute
+  '/admin/security-center': typeof AuthenticatedAdminSecurityCenterRoute
   '/admin/security-events': typeof AuthenticatedAdminSecurityEventsRoute
   '/admin/spam-audit': typeof AuthenticatedAdminSpamAuditRoute
   '/admin/visitor-audit': typeof AuthenticatedAdminVisitorAuditRoute
@@ -740,6 +748,7 @@ export interface FileRoutesByTo {
   '/admin/docs': typeof AuthenticatedAdminDocsRoute
   '/admin/jobs': typeof AuthenticatedAdminJobsRoute
   '/admin/newsletter-jobs': typeof AuthenticatedAdminNewsletterJobsRoute
+  '/admin/security-center': typeof AuthenticatedAdminSecurityCenterRoute
   '/admin/security-events': typeof AuthenticatedAdminSecurityEventsRoute
   '/admin/spam-audit': typeof AuthenticatedAdminSpamAuditRoute
   '/admin/visitor-audit': typeof AuthenticatedAdminVisitorAuditRoute
@@ -835,6 +844,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/docs': typeof AuthenticatedAdminDocsRoute
   '/_authenticated/admin/jobs': typeof AuthenticatedAdminJobsRoute
   '/_authenticated/admin/newsletter-jobs': typeof AuthenticatedAdminNewsletterJobsRoute
+  '/_authenticated/admin/security-center': typeof AuthenticatedAdminSecurityCenterRoute
   '/_authenticated/admin/security-events': typeof AuthenticatedAdminSecurityEventsRoute
   '/_authenticated/admin/spam-audit': typeof AuthenticatedAdminSpamAuditRoute
   '/_authenticated/admin/visitor-audit': typeof AuthenticatedAdminVisitorAuditRoute
@@ -930,6 +940,7 @@ export interface FileRouteTypes {
     | '/admin/docs'
     | '/admin/jobs'
     | '/admin/newsletter-jobs'
+    | '/admin/security-center'
     | '/admin/security-events'
     | '/admin/spam-audit'
     | '/admin/visitor-audit'
@@ -1023,6 +1034,7 @@ export interface FileRouteTypes {
     | '/admin/docs'
     | '/admin/jobs'
     | '/admin/newsletter-jobs'
+    | '/admin/security-center'
     | '/admin/security-events'
     | '/admin/spam-audit'
     | '/admin/visitor-audit'
@@ -1117,6 +1129,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/docs'
     | '/_authenticated/admin/jobs'
     | '/_authenticated/admin/newsletter-jobs'
+    | '/_authenticated/admin/security-center'
     | '/_authenticated/admin/security-events'
     | '/_authenticated/admin/spam-audit'
     | '/_authenticated/admin/visitor-audit'
@@ -1703,6 +1716,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminNewsletterJobsRouteImport
       parentRoute: typeof AuthenticatedAdminRouteRoute
     }
+    '/_authenticated/admin/security-center': {
+      id: '/_authenticated/admin/security-center'
+      path: '/security-center'
+      fullPath: '/admin/security-center'
+      preLoaderRoute: typeof AuthenticatedAdminSecurityCenterRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
     '/_authenticated/admin/security-events': {
       id: '/_authenticated/admin/security-events'
       path: '/security-events'
@@ -1880,6 +1900,7 @@ interface AuthenticatedAdminRouteRouteChildren {
   AuthenticatedAdminDocsRoute: typeof AuthenticatedAdminDocsRoute
   AuthenticatedAdminJobsRoute: typeof AuthenticatedAdminJobsRoute
   AuthenticatedAdminNewsletterJobsRoute: typeof AuthenticatedAdminNewsletterJobsRoute
+  AuthenticatedAdminSecurityCenterRoute: typeof AuthenticatedAdminSecurityCenterRoute
   AuthenticatedAdminSecurityEventsRoute: typeof AuthenticatedAdminSecurityEventsRoute
   AuthenticatedAdminSpamAuditRoute: typeof AuthenticatedAdminSpamAuditRoute
   AuthenticatedAdminVisitorAuditRoute: typeof AuthenticatedAdminVisitorAuditRoute
@@ -1895,6 +1916,8 @@ const AuthenticatedAdminRouteRouteChildren: AuthenticatedAdminRouteRouteChildren
     AuthenticatedAdminJobsRoute: AuthenticatedAdminJobsRoute,
     AuthenticatedAdminNewsletterJobsRoute:
       AuthenticatedAdminNewsletterJobsRoute,
+    AuthenticatedAdminSecurityCenterRoute:
+      AuthenticatedAdminSecurityCenterRoute,
     AuthenticatedAdminSecurityEventsRoute:
       AuthenticatedAdminSecurityEventsRoute,
     AuthenticatedAdminSpamAuditRoute: AuthenticatedAdminSpamAuditRoute,

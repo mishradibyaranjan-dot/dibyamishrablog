@@ -22,6 +22,7 @@ export const GUARDED = [
   "src/components/learn",
   "src/components/chat",
   "src/components/theme",
+  "src/routes/_authenticated/admin/security-center.tsx",
 ];
 
 const PALETTE =

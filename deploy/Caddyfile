@@ -1,0 +1,83 @@
+# Reverse proxy for a self-hosted gateway in front of the DIAA site.
+#
+# NOT deployed by Lovable. Run it on a server you control, and only after
+# reading REVERSE_PROXY.md. The recommended free route is Cloudflare; this
+# file is the equivalent for independently hosted infrastructure.
+#
+# Required environment variables on the gateway server:
+#   DIAA_PUBLIC_HOST    public address visitors use, e.g. www.dibyamishra.co.in
+#   DIAA_UPSTREAM_HOST  address the site is served from behind the gateway
+#   DIAA_ORIGIN_TOKEN   the same shared secret saved in the site's secrets
+#
+# Caddy obtains and renews the TLS certificate itself and redirects every
+# http:// request to https://.
+
+{
+	# Forwarded-for headers sent by visitors are never trusted: no trusted
+	# proxies are configured, so Caddy overwrites them with what it observed.
+	servers {
+		protocols h1 h2 h3
+	}
+}
+
+{$DIAA_PUBLIC_HOST} {
+	tls {
+		protocols tls1.2 tls1.3
+	}
+
+	# The site applies its own Content-Security-Policy, HSTS and related
+	# headers on every response; they pass through unchanged so there is one
+	# source of truth. Only identifying headers are removed here.
+	header {
+		-Server
+		-X-Powered-By
+		-Via
+	}
+
+	# Refuse oversized uploads before they reach the site (resume uploads
+	# are far smaller than this).
+	request_body {
+		max_size 15MB
+	}
+
+	reverse_proxy https://{$DIAA_UPSTREAM_HOST} {
+		# The site is addressed by its hosting name behind the gateway.
+		header_up Host {$DIAA_UPSTREAM_HOST}
+
+		# Proof that the request came through this gateway. "header_up" sets
+		# the value, replacing anything a visitor tried to send.
+		header_up X-DIAA-Origin-Token {$DIAA_ORIGIN_TOKEN}
+
+		# The visitor's real address, as observed by this gateway. The site
+		# honours it only together with a valid token.
+		header_up X-DIAA-Client-IP {remote_host}
+
+		# Never forward a visitor-supplied forwarding chain.
+		header_up -X-Forwarded-For
+		header_up -Forwarded
+		header_up X-Forwarded-Proto https
+
+		# Send streamed responses (AI answers, downloads) as they arrive.
+		flush_interval -1
+
+		transport http {
+			# Verified TLS to the site: certificate and host name are checked.
+			tls
+			tls_server_name {$DIAA_UPSTREAM_HOST}
+			read_timeout 300s
+		}
+	}
+
+	log {
+		output file /var/log/caddy/diaa-access.log
+		# Keep the shared secret and sign-in details out of gateway logs.
+		format filter {
+			wrap json
+			fields {
+				request>headers>X-Diaa-Origin-Token delete
+				request>headers>Authorization delete
+				request>headers>Cookie delete
+			}
+		}
+	}
+}

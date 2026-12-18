@@ -98,3 +98,13 @@ describe("findHeaderMisconfigurations", () => {
     );
   });
 });
+
+describe("identifying headers", () => {
+  it("removes headers that only reveal the software in use", () => {
+    const out = applySecurityHeaders(
+      new Response("ok", { headers: { "X-Powered-By": "example", "X-Runtime": "0.1" } }),
+    );
+    expect(out.headers.get("X-Powered-By")).toBeNull();
+    expect(out.headers.get("X-Runtime")).toBeNull();
+  });
+});
