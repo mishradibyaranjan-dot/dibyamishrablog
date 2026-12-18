@@ -27,7 +27,6 @@ const PUBLIC_SERVER_FUNCTIONS = [
   "listJobLocations",
   "listJobs",
   "listSources",
-  "recordClientFailedLogin",
   "recordWebVital",
   "reportJob",
 ];

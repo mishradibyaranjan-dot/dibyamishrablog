@@ -135,62 +135,6 @@ export function invalidateBlocklistCache(): void {
   cache = null;
 }
 
-/**
- * Failed-login evaluator: after N failures in a window, block the IP + alert.
- */
-export async function evaluateFailedLogin(params: {
-  ip: string | null;
-  email: string | null;
-  userAgent: string | null;
-  reason: string;
-}): Promise<void> {
-  await recordSecurityEvent({
-    severity: "low",
-    eventType: "failed_login",
-    ip: params.ip,
-    userAgent: params.userAgent,
-    userEmail: params.email,
-    actionTaken: null,
-    metadata: { reason: params.reason },
-  });
-
-  if (!params.ip) return;
-  try {
-    const { data: count } = await supabaseAdmin.rpc("count_recent_failed_logins", {
-      _ip: params.ip,
-      _minutes: 15,
-    });
-    if (typeof count === "number" && count >= 5) {
-      await blockIp({
-        ip: params.ip,
-        reason: `Brute-force: ${count} failed logins in 15m`,
-        severity: "critical",
-        minutes: 60,
-        metadata: { email: params.email },
-      });
-      invalidateBlocklistCache();
-      await recordSecurityEvent({
-        severity: "critical",
-        eventType: "brute_force_block",
-        ip: params.ip,
-        userAgent: params.userAgent,
-        userEmail: params.email,
-        actionTaken: "ip_blocked_60m",
-      });
-      await sendCriticalAlert({
-        type: "brute_force_attempt",
-        ip: params.ip,
-        target: "/auth (sign-in)",
-        user: params.email,
-        actionTaken: "ip_blocked_60m",
-        metadata: { failures_15m: count },
-      });
-    }
-  } catch (err) {
-    console.error("evaluateFailedLogin failed", err);
-  }
-}
-
 // ---------- Critical email alert ----------
 
 const OWNER_EMAILS = ["mishra.dibyaranjan@gmail.com", "contactme@dibyamishra.co.in"];

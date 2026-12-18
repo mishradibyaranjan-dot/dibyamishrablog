@@ -173,7 +173,7 @@ export function buildIndicators(input: PostureInput): Indicator[] {
         a.signInLockouts24h > 0
           ? `${plural(a.signInLockouts24h, "lockout")} for repeated failed sign-ins in the last 24 hours.`
           : "No lockouts for repeated failed sign-ins in the last 24 hours.",
-      detail: `${plural(a.failedLogins24h, "failed sign-in")} in 24 hours, ${a.failedLogins7d} in 7 days. Five failures in 15 minutes lock the network address for an hour.`,
+      detail: `${plural(a.failedLogins24h, "failed sign-in")} in 24 hours, ${a.failedLogins7d} in 7 days. Counts are historical: the site no longer records failed sign-ins or locks addresses from signed-out reports, which could be forged.`,
     });
     indicators.push({
       id: "probes",
@@ -195,7 +195,7 @@ export const UNAVAILABLE_TELEMETRY: ReadonlyArray<{ label: string; reason: strin
   },
   {
     label: "Request-rate limit violations",
-    reason: "Rate limits belong on the gateway; the site only records sign-in lockouts, shown above.",
+    reason: "Rate limits belong on the gateway; the site itself does not lock out sign-in attempts.",
   },
   {
     label: "Encryption between gateway and site",

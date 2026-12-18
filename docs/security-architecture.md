@@ -32,7 +32,7 @@ Private file store           resume originals, no public read
 | Transport | HTTPS redirect, HSTS | hosting + `src/lib/security-headers.ts` |
 | Headers | CSP (`frame-ancestors 'none'`, `object-src 'none'`), `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `X-Frame-Options`, COOP; fail-fast validation at start-up | `src/lib/security-headers.ts`, applied in `src/server.ts` |
 | Origin | shared-secret check, off by default | `src/lib/origin-guard*.ts`, `REVERSE_PROXY.md` |
-| Abuse | blocked addresses, scanner-path block (24 h), failed sign-in lockout (5 in 15 min → 1 h), critical alert email | `src/start.ts`, `src/lib/security-events.server.ts` |
+| Abuse | blocked addresses, scanner-path block (24 h), critical alert email | `src/start.ts`, `src/lib/security-events.server.ts` |
 | Access | sign-in middleware on every non-public server function; admin role checked server-side; role granted by database trigger to the owner only | `*.functions.ts`, `user_roles` |
 | Admin MFA | jobs admin functions require an authenticator session | `src/lib/jobs` |
 | Data | row-level protection on all public tables; server-only tables have no client policies | database |

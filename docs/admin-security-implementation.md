@@ -186,9 +186,6 @@ Implementation rules:
 - `blockIp({ ip, reason, severity, ttlMinutes })` — upserts into `ip_blocks`
   with `expires_at`; `invalidateBlocklistCache()` clears the in-request memo.
 - `isIpBlocked(ip)` — memoized read backed by `public.is_ip_blocked(text)`.
-- `evaluateFailedLogin({ email, ip })` — counts failures via
-  `count_recent_failed_logins(ip, 15)`; at **5 failures** blocks the IP for
-  **60 minutes**, records a `critical` event and fires an alert.
 - `sendCriticalAlert(payload)` — queues an email through the existing email
   queue for `critical` severity only; failures are swallowed and logged.
 
@@ -209,11 +206,8 @@ All three are `POST` + `requireSupabaseAuth` + admin check + `Forbidden`:
 - `unblockIp({ ip })` — deletes the block, records an event with
   `actionTaken: "admin_unblock"` and the acting admin's id.
 
-Two more are intentionally public but hardened:
-- `recordClientFailedLogin({ email })` — server derives the IP itself, ignores
-  any client-supplied IP or user id, and returns `{ ok: true }` always.
-- `checkDisposableEmail({ email })` — boolean only, backed by
-  `is_disposable_email()`.
+No public action records failed sign-ins: a report from a signed-out caller
+cannot be trusted, so it must never write security records or block addresses.
 
 ### Page
 

@@ -1,44 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { getRequest } from "@tanstack/react-start/server";
-
-// ---------- Public: record client-observed failed sign-in ----------
-const failedLoginSchema = z.object({
-  email: z.string().trim().email().max(255),
-  password: z.string().min(1).max(256),
-});
-
-export const recordClientFailedLogin = createServerFn({ method: "POST" })
-  .inputValidator((input: unknown) => failedLoginSchema.parse(input))
-  .handler(async ({ data }) => {
-    // Verify server-side that these credentials really fail before recording.
-    const { createClient } = await import("@supabase/supabase-js");
-    const probe = createClient(process.env.SUPABASE_URL!, process.env.SUPABASE_PUBLISHABLE_KEY ?? process.env.SUPABASE_ANON_KEY!, {
-      auth: { persistSession: false, autoRefreshToken: false, storage: undefined },
-    });
-    const { data: signIn, error: signInErr } = await probe.auth.signInWithPassword({ email: data.email, password: data.password });
-    if (!signInErr && signIn.session) {
-      await probe.auth.signOut().catch(() => {});
-      return { ok: false };
-    }
-    if (!signInErr || !/invalid login credentials/i.test(signInErr.message)) return { ok: false };
-    const req = getRequest();
-    const { getClientIp, evaluateFailedLogin, isIpBlocked } = await import("@/lib/security-events.server");
-    const ip = getClientIp(req);
-    const userAgent = req.headers.get("user-agent");
-    // A caller already blocked for repeated failures adds nothing new to the record.
-    if (ip && (await isIpBlocked(ip))) return { ok: true };
-    // The caller is anonymous by definition, so the typed address is neither
-    // looked up against accounts nor stored: failures are tracked by network address only.
-    await evaluateFailedLogin({
-      ip,
-      email: null,
-      userAgent,
-      reason: "invalid_credentials",
-    });
-    return { ok: true };
-  });
 
 // ---------- Admin: list security events ----------
 const listSchema = z.object({

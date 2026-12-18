@@ -10,7 +10,6 @@ import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable";
 import { useAuth } from "@/lib/auth";
 import { isBlockedEmail, BLOCKED_EMAIL_MESSAGE, refreshBlockedDomains } from "@/lib/blocked-domains";
-import { recordClientFailedLogin } from "@/lib/security-events.functions";
 import { MathCaptcha, useCaptchaGate } from "@/components/security/CaptchaChallenge";
 import enterpriseImage from '@/assets/future-enterprise.jpg';
 
@@ -126,7 +125,6 @@ function LoginForm() {
       setErr(error.message);
       captcha.recordFailure();
       supabase.from("failed_login_attempts").insert({ email: parsed.data.email, reason: error.message });
-      void recordClientFailedLogin({ data: { email: parsed.data.email, password: parsed.data.password } });
     } else {
       captcha.reset();
     }
