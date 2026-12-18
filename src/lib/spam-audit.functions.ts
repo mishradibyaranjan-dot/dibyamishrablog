@@ -1,23 +1,21 @@
 import { createServerFn } from "@tanstack/react-start";
-import { z } from "zod";
+import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
-const schema = z.object({
-  email: z.string().trim().email().max(320),
-  reason: z.string().trim().max(200).optional(),
-});
-
+// Records that a signed-in account on a blocked domain was signed out.
+// Only the caller's own verified address is checked, so nobody can write
+// entries for addresses they do not hold or probe the admin-only blocklist.
 export const logBlockedLoginAttempt = createServerFn({ method: "POST" })
-  .inputValidator((input: unknown) => schema.parse(input))
-  .handler(async ({ data }) => {
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
     try {
-      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-      const email = data.email.toLowerCase();
+      const claimed = context.claims["email"];
+      const email = typeof claimed === "string" ? claimed.toLowerCase() : "";
       const domain = email.split("@")[1] ?? "";
-      // Always return the same response so callers cannot probe the admin-only blocklist.
       if (!domain) return { ok: true };
+      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
       const { data: blocked } = await supabaseAdmin.rpc("is_blocked_email", { _email: email });
       if (!blocked) return { ok: true };
-      // Public pre-login endpoint: throttle duplicate entries so it can't flood the audit log.
+      // One account can reload repeatedly: keep duplicates out of the audit log.
       const since = new Date(Date.now() - 15 * 60 * 1000).toISOString();
       const { count } = await supabaseAdmin
         .from("spam_audit_log")
@@ -28,11 +26,9 @@ export const logBlockedLoginAttempt = createServerFn({ method: "POST" })
       if ((count ?? 0) >= 5) return { ok: true };
       await supabaseAdmin.from("spam_audit_log").insert({
         action_type: "blocked_login_attempt",
-        // The address is typed by an anonymous caller and cannot be verified,
-        // so only the blocked domain is kept.
-        email: null,
+        email,
         domain,
-        reason: /sign-up/i.test(data.reason ?? "") ? "sign-up blocked: domain on blocklist" : /session/i.test(data.reason ?? "") ? "session blocked: domain on blocklist" : "sign-in blocked: domain on blocklist",
+        reason: "session blocked: domain on blocklist",
       });
       return { ok: true };
     } catch {

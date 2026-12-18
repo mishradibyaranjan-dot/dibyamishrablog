@@ -24,22 +24,16 @@ export const recordClientFailedLogin = createServerFn({ method: "POST" })
     }
     if (!signInErr || !/invalid login credentials/i.test(signInErr.message)) return { ok: false };
     const req = getRequest();
-    const { getClientIp, evaluateFailedLogin } = await import("@/lib/security-events.server");
+    const { getClientIp, evaluateFailedLogin, isIpBlocked } = await import("@/lib/security-events.server");
     const ip = getClientIp(req);
     const userAgent = req.headers.get("user-agent");
-    // The address is typed by an anonymous caller, so it is only stored when it
-    // belongs to a real account; anything else is recorded without an address.
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const attempted = data.email.toLowerCase();
-    const { data: account } = await supabaseAdmin
-      .from("profiles")
-      .select("id")
-      .eq("email", attempted)
-      .limit(1)
-      .maybeSingle();
+    // A caller already blocked for repeated failures adds nothing new to the record.
+    if (ip && (await isIpBlocked(ip))) return { ok: true };
+    // The caller is anonymous by definition, so the typed address is neither
+    // looked up against accounts nor stored: failures are tracked by network address only.
     await evaluateFailedLogin({
       ip,
-      email: account ? attempted : null,
+      email: null,
       userAgent,
       reason: "invalid_credentials",
     });

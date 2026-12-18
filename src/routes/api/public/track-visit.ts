@@ -157,22 +157,8 @@ export const Route = createFileRoute("/api/public/track-visit")({
             utm_content: (body.utm_content as string) ?? null,
           };
 
-          const { error: logErr } = await supabaseAdmin.from("visitor_logs").insert(row);
-          if (logErr) {
-            await writeAudit({
-              ...audit,
-              outcome: "error",
-              reason: "visitor_logs_insert_failed",
-              error_message: logErr.message,
-              duration_ms: Date.now() - startedAt,
-            });
-            return new Response(JSON.stringify({ ok: false }), {
-              status: 200,
-              headers: { "Content-Type": "application/json", ...cors(request) },
-            });
-          }
-
-          // Upsert aggregated visitor
+          // Ownership check runs before anything is written, so a caller without
+          // the signed cookie cannot add entries under an existing visitor identity.
           const { data: existing } = await supabaseAdmin
             .from("visitors")
             .select("visitor_id, total_visits, total_pageviews, first_seen_at, identified_at, user_id")
@@ -190,6 +176,22 @@ export const Route = createFileRoute("/api/public/track-visit")({
             await writeAudit({ ...audit, outcome: "rejected", reason: "visitor_signature_mismatch", duration_ms: Date.now() - startedAt });
             return new Response(JSON.stringify({ ok: false }), { status: 403, headers: { "Content-Type": "application/json", ...cors(request) } });
           }
+
+          const { error: logErr } = await supabaseAdmin.from("visitor_logs").insert(row);
+          if (logErr) {
+            await writeAudit({
+              ...audit,
+              outcome: "error",
+              reason: "visitor_logs_insert_failed",
+              error_message: logErr.message,
+              duration_ms: Date.now() - startedAt,
+            });
+            return new Response(JSON.stringify({ ok: false }), {
+              status: 200,
+              headers: { "Content-Type": "application/json", ...cors(request) },
+            });
+          }
+
           const sigCookie = `drm_vsig=${expectedSig}; Path=/api/public/track-visit; Max-Age=31536000; HttpOnly; Secure; SameSite=Lax`;
 
           const now = new Date().toISOString();

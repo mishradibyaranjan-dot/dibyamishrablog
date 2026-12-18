@@ -27,9 +27,12 @@ export function SpamDomainGuard({ children }: { children: React.ReactNode }) {
       if (cancelled) return;
       if (isBlockedEmail(user.email!)) {
         setBlocked(true);
-        void logBlockedLoginAttempt({
-          data: { email: user.email!, reason: "active session sign-out: domain on blocklist" },
-        });
+        // Logged before signing out: the record needs the account's own session.
+        try {
+          await logBlockedLoginAttempt();
+        } catch {
+          /* logging must never stop the sign-out */
+        }
         try {
           await supabase.auth.signOut();
         } catch {
