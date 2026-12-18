@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
 import { corsHeadersFor, isAllowedOrigin } from "@/lib/origin.server";
-import { isBlockedEmail, BLOCKED_EMAIL_MESSAGE } from "@/lib/blocked-domains";
+import { isBlockedEmail } from "@/lib/blocked-domains";
 
 const NewsletterSchema = z.object({
   email: z.string().trim().email().max(255).regex(/^[^\r\n]*$/),
@@ -29,7 +29,7 @@ export const Route = createFileRoute("/api/public/newsletter")({
         }
         const email = parsed.data.email;
         if (isBlockedEmail(email)) {
-          return Response.json({ error: BLOCKED_EMAIL_MESSAGE }, { status: 400, headers: cors });
+          return Response.json({ error: "Subscribe failed" }, { status: 400, headers: cors });
         }
 
 
@@ -38,7 +38,7 @@ export const Route = createFileRoute("/api/public/newsletter")({
           const { data: disposable } = await supabaseAdmin.rpc("is_disposable_email", { _email: email });
           if (disposable) {
             return Response.json(
-              { error: "Please use a permanent email address — disposable providers are not accepted." },
+              { error: "Subscribe failed" },
               { status: 400, headers: cors },
             );
           }

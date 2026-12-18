@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
 import { corsHeadersFor, isAllowedOrigin } from "@/lib/origin.server";
-import { isBlockedEmail, BLOCKED_EMAIL_MESSAGE } from "@/lib/blocked-domains";
+import { isBlockedEmail } from "@/lib/blocked-domains";
 
 const noCRLF = /^[^\r\n]*$/;
 const ContactSchema = z.object({
@@ -63,7 +63,7 @@ export const Route = createFileRoute("/api/public/contact")({
         }
 
         if (isBlockedEmail(data.email)) {
-          return Response.json({ error: BLOCKED_EMAIL_MESSAGE }, { status: 400, headers: cors });
+          return Response.json({ error: "Send failed" }, { status: 400, headers: cors });
         }
 
         const ipHash = await hashIp(clientIp(request));
@@ -74,7 +74,7 @@ export const Route = createFileRoute("/api/public/contact")({
           const { data: disposable } = await sbAdmin.rpc("is_disposable_email", { _email: data.email });
           if (disposable) {
             return Response.json(
-              { error: "Please use a permanent email address — disposable providers are not accepted." },
+              { error: "Send failed" },
               { status: 400, headers: cors },
             );
           }
