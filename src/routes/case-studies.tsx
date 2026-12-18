@@ -63,7 +63,7 @@ function CaseStudies() {
         <SectionHeader
           as="h1"
           eyebrow="Case Studies"
-          title="From Strategy to Measurable Outcomes"
+          title="Enterprise AI & Cloud Transformation Case Studies"
           description="Enterprise programs with the business challenge, the transformation, the architecture behind it, and the outcomes it produced."
         />
 

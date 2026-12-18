@@ -13,7 +13,7 @@ export const Route = createFileRoute("/certifications")({
 
 function Certifications() {
   return (
-    <PortfolioPage eyebrow="Credentials" title="Certifications" intro={summaryCert + "."}>
+    <PortfolioPage eyebrow="Credentials" title="AI, Cloud & Leadership Certifications" intro={summaryCert + "."}>
       {categories.filter((c) => c !== "All").map((cat) => {
         const list = certifications.filter((c) => c.category === cat);
         if (!list.length) return null;

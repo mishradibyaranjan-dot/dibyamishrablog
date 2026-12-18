@@ -1,12 +1,12 @@
-2 findings are failing.
+1 finding is failing.
 
 | Finding | Level | State |
 |---|---|---|
-| Some pages lack a clear main heading | high | failing |
-| Improve the OpenAI engineering job page snippet | low | failing |
-| Page titles and descriptions fit the site | low | passing |
-| Social previews describe the homepage | low | passing |
-| Person information is marked up appropriately | low | passing |
+| Several pages lack a clear main heading | mid | failing |
+| No additional growth action is supported | low | passing |
+| Homepage title, description, and canonical are clear | low | passing |
+| Homepage sharing preview is well described | low | passing |
+| Homepage profile data matches its content | low | passing |
 | Google Search Console is set up | low | passing |
 | Home page is reachable | low | passing |
 | AI assistants can see your site as markdown | low | passing |

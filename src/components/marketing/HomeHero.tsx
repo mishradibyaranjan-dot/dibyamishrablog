@@ -81,8 +81,8 @@ export function HomeHero() {
           <p className="studio-kicker"><span className="studio-live-dot" />Vice President &amp; Country Head · Crystal Tech Ventures</p>
           <h1 id="home-title">
             <span className="studio-hero-name">Dibya Ranjan Mishra</span>{" "}
-            <span className="studio-hero-line">Enterprise AI,</span>{" "}
-            <span className="studio-hero-line">engineered to <em>ship.</em></span>
+            <span className="studio-hero-line">Enterprise AI &amp;</span>{" "}
+            <span className="studio-hero-line">engineering <em>leadership.</em></span>
           </h1>
           <p className="studio-hero-summary">{profileSummary}</p>
           <p className="studio-hero-lede">

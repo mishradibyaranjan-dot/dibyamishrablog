@@ -16,7 +16,7 @@ export const Route = createFileRoute("/jobs/level/$level")({
   head: ({ params, loaderData }) => loaderData
     ? jobsHead(`/jobs/level/${params.level}`, `${loaderData.level} Jobs — Verified, Last 7 Days`, `Verified ${loaderData.level} openings posted by employers in the last 7 days, classified from the employer's original job title.`, [{ name: loaderData.level, path: `/jobs/level/${params.level}` }])
     : { meta: [{ title: "Level not found" }, { name: "robots", content: "noindex" }] },
-  notFoundComponent: () => <Section>Unknown career level.</Section>,
+  notFoundComponent: () => <Section><h1 className="font-display text-3xl font-bold">Unknown career level</h1></Section>,
   component: Page,
 });
 function Page() {

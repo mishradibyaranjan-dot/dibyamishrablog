@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Current SEO heading finding: clarified home/advisory/case-studies/certifications headings and job-directory error headings; 25 public/error pages verified with one visible H1, desktop/mobile home checked, 143 tests passed. Recorded fixed awaiting rescan; not published.
 - [x] Monitoring: isolated authenticated source dispatch, bounded streaming feeds and batched writes, database dedupe and interrupted-lease recovery implemented; 57 targeted tests passed. Real OpenAI refresh fetched 808/accepted 76/closed 3 with released lease; 76 jobs read back publicly. Preview build OK.
 - [ ] Monitoring production acceptance: database HTTP fan-out and scheduled memory recovery require authorized publication and an observed complete scheduled run; nothing published.
 - [x] Monitoring: parsed PDF safety replaces raw-byte checks; local destinations and compressed content accepted, active actions/attachments rejected; 13 tests and real upload/extraction passed, build OK. Not published.

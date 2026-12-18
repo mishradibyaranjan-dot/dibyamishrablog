@@ -12,7 +12,7 @@ const LABEL: Record<string, string> = {
 export const Route = createFileRoute("/jobs/sources")({
   loader: () => listSources(),
   head: () => jobsHead("/jobs/sources", "Job Sources & Integration Status — Verified Jobs", "Every job source we use, its official feed, and its live connection status — including boards we cannot yet connect.", [{ name: "Sources", path: "/jobs/sources" }]),
-  errorComponent: () => <Section>Could not load sources.</Section>,
+  errorComponent: () => <Section><h1 className="font-display text-3xl font-bold">Could not load sources</h1></Section>,
   component: Page,
 });
 

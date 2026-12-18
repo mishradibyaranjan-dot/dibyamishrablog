@@ -100,7 +100,7 @@ function Advisory() {
         <SectionHeader
           as="h1"
           eyebrow="Advisory"
-          title="Ways to work with me"
+          title="Enterprise AI, Cloud & Technology Advisory"
           description="Focused engagements that move AI, cloud, platform and engineering decisions forward — from executive strategy through architecture and delivery governance."
         />
         <div className="mt-8 grid gap-4 lg:grid-cols-2">
