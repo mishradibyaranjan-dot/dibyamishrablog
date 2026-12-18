@@ -36,7 +36,7 @@ import { personRef } from '@/lib/person-schema';
 
 const HOME_TITLE = "Dibya Ranjan Mishra | Vice President & Global Delivery Leader";
 const HOME_DESC =
-  "Technology executive specializing in engineering leadership, global delivery, enterprise AI, cloud transformation and scalable SaaS platforms.";
+  "Executive portfolio of Dibya Ranjan Mishra: 20+ years leading engineering and global delivery, enterprise AI, cloud transformation and GCC setup in India.";
 
 export const Route = createFileRoute("/")({
   head: () => ({

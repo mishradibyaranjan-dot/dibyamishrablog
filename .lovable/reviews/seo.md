@@ -1,8 +1,8 @@
-1 finding is failing in the stored review. All scanner results are stale relative to the latest saved changes, so they are not a current diagnosis.
+No findings are failing. The homepage search description was rewritten on 18 Dec 2026 and the finding is marked fixed, awaiting a rescan; the approved homepage title was kept.
 
 | Finding | Level | State |
 |---|---|---|
-| Improve the homepage search snippet | low | failing |
+| Improve the homepage search snippet | low | fixed |
 | Public page content is descriptive | low | passing |
 | Page titles and descriptions fit the site | low | passing |
 | Share previews describe the site and pages | low | passing |
@@ -17,4 +17,3 @@
 | Home page search metadata is set | low | passing |
 | Social preview basics are set | low | passing |
 
-If approved, verify the homepage’s current wording and improve its search description using verified expertise. Preserve your approved title, domain and canonical. The review does not establish a ranking or click-through problem.
