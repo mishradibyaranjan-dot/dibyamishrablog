@@ -42,42 +42,32 @@ export const Route = createFileRoute("/api/public/newsletter")({
               { status: 400, headers: cors },
             );
           }
-          // Detect whether this email was already an active subscriber so we
-          // only send a welcome email on the first (or re-)subscribe.
+          // An unauthenticated request may only add a new address. Existing rows
+          // (active or unsubscribed) are never changed here, so nobody can alter
+          // another person's subscription; the response is the same either way.
           const { data: existing } = await supabaseAdmin
             .from("newsletter_subscribers")
-            .select("status")
+            .select("id")
             .eq("email", email)
             .maybeSingle();
-          const wasActive = existing?.status === "active";
-
-          if (existing?.status === "unsubscribed") {
-            // Never reactivate an unsubscribed address from an unauthenticated
-            // request — that would let anyone reverse another person's opt-out.
-            // The owner must resubscribe via a signed-in or confirmed flow.
-            return Response.json({ ok: true }, { headers: cors });
-          }
+          if (existing) return Response.json({ ok: true }, { headers: cors });
 
           const { error } = await supabaseAdmin
             .from("newsletter_subscribers")
-            .upsert(
-              { email, status: "active", source: "site", unsubscribed_at: null },
-              { onConflict: "email" },
-            );
+            .insert({ email, status: "active", source: "site" });
+          // 23505: another request added the same address first — nothing to do.
+          if (error?.code === "23505") return Response.json({ ok: true }, { headers: cors });
           if (error) throw error;
 
-          if (!wasActive) {
-            try {
-              const { sendTemplateEmail } = await import("@/lib/email-templates/send-email");
-              await sendTemplateEmail("newsletter-welcome", email, {
-                idempotencyKey: `newsletter-welcome-${email}`,
-              });
-            } catch (e) {
-              // Never fail the subscribe just because the welcome mail balked.
-              console.error("welcome email send failed", e);
-            }
+          try {
+            const { sendTemplateEmail } = await import("@/lib/email-templates/send-email");
+            await sendTemplateEmail("newsletter-welcome", email, {
+              idempotencyKey: `newsletter-welcome-${email}`,
+            });
+          } catch (e) {
+            // Never fail the subscribe just because the welcome mail balked.
+            console.error("welcome email send failed", e);
           }
-
 
           return Response.json({ ok: true }, { headers: cors });
         } catch (err) {

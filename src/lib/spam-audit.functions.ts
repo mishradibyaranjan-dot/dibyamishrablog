@@ -28,7 +28,9 @@ export const logBlockedLoginAttempt = createServerFn({ method: "POST" })
       if ((count ?? 0) >= 5) return { ok: true };
       await supabaseAdmin.from("spam_audit_log").insert({
         action_type: "blocked_login_attempt",
-        email,
+        // The address is typed by an anonymous caller and cannot be verified,
+        // so only the blocked domain is kept.
+        email: null,
         domain,
         reason: /sign-up/i.test(data.reason ?? "") ? "sign-up blocked: domain on blocklist" : /session/i.test(data.reason ?? "") ? "session blocked: domain on blocklist" : "sign-in blocked: domain on blocklist",
       });

@@ -27,24 +27,23 @@ export const recordClientFailedLogin = createServerFn({ method: "POST" })
     const { getClientIp, evaluateFailedLogin } = await import("@/lib/security-events.server");
     const ip = getClientIp(req);
     const userAgent = req.headers.get("user-agent");
+    // The address is typed by an anonymous caller, so it is only stored when it
+    // belongs to a real account; anything else is recorded without an address.
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const attempted = data.email.toLowerCase();
+    const { data: account } = await supabaseAdmin
+      .from("profiles")
+      .select("id")
+      .eq("email", attempted)
+      .limit(1)
+      .maybeSingle();
     await evaluateFailedLogin({
       ip,
-      email: data.email.toLowerCase(),
+      email: account ? attempted : null,
       userAgent,
       reason: "invalid_credentials",
     });
     return { ok: true };
-  });
-
-// ---------- Public: check if an email is disposable ----------
-const disposableSchema = z.object({ email: z.string().trim().email().max(255) });
-
-export const checkDisposableEmail = createServerFn({ method: "POST" })
-  .inputValidator((input: unknown) => disposableSchema.parse(input))
-  .handler(async ({ data }) => {
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { data: result } = await supabaseAdmin.rpc("is_disposable_email", { _email: data.email });
-    return { disposable: Boolean(result) };
   });
 
 // ---------- Admin: list security events ----------

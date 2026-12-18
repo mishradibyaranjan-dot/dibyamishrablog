@@ -155,6 +155,13 @@
       "when": 1793212753917,
       "tag": "0021_restrict_job_dispatch_origins",
       "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1797564780640,
+      "tag": "0022_reject_disposable_email_at_signup",
+      "breakpoints": true
     }
   ]
 }

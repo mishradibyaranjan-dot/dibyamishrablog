@@ -140,7 +140,7 @@ export function invalidateBlocklistCache(): void {
  */
 export async function evaluateFailedLogin(params: {
   ip: string | null;
-  email: string;
+  email: string | null;
   userAgent: string | null;
   reason: string;
 }): Promise<void> {
